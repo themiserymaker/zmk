@@ -189,6 +189,14 @@ config BT_CTLR_PHY_2M
 config BT_TINYCRYPT_ECC
     default y if BT_HCI && !BT_CTLR
 
+config ZMK_LAYER_REPORT
+    bool "Report active layers to BLE hosts"
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+    help
+      Adds a vendor GATT service whose characteristic holds the active
+      keymap layers (version, highest active layer, layer bitmask) and
+      notifies subscribed hosts on every layer change.
+
 config ZMK_BLE_THREAD_STACK_SIZE
     int "BLE notify thread stack size"
     default 768
